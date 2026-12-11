@@ -18,3 +18,15 @@ header{display:flex;align-items:center;justify-content:space-between;padding:10p
 .railimage img[src="847-pid2-b.png"],.level0 .railimage img[src="847-pid2-b.png"]{height:32px}
 
 .railimage img[src="844-a (2).png"],.level0 .railimage img[src="844-a (2).png"]{height:38px}
+
+/* v15: common vehicle scale, aligned wheel baseline */
+.railimage img,.level0 .railimage img{top:auto;bottom:2px;transform:translateX(0)}
+.level0 .railimage img{transform:translateX(max(0px,calc(100cqw - 55px)))}
+.railcard:not(.level0) .railimage img{transform:translateX(0)}
+.railimage img[src="193-cd2-b.png"],.level0 .railimage img[src="193-cd2-b.png"]{height:47px}
+.railimage img[src="650-0-idpk-b.png"],.level0 .railimage img[src="650-0-idpk-b.png"]{height:44px}
+.railimage img[src="814-idpk-a.png"],.level0 .railimage img[src="814-idpk-a.png"]{height:32px}
+.railimage img[src="844-a (2).png"],.level0 .railimage img[src="844-a (2).png"]{height:34px}
+.railimage img[src="847-idpk-b.png"],.level0 .railimage img[src="847-idpk-b.png"]{height:34px}
+.railimage img[src="847-pid2-b.png"],.level0 .railimage img[src="847-pid2-b.png"]{height:34px}
+.railimage{height:50px}.railhead{min-height:50px}
