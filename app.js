@@ -56,7 +56,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 const MAP_COLORS = Object.freeze({
   background:"#181a1c",water:"#303a3e",park:"#252c29",
   street:"#41464b",mainRoad:"#51565a",path:"#303539",
-  railway:"#85898d",tram:"#969a9c",text:"#aeb0b2"
+  railway:"#a0a4a8",tram:"#969a9c",text:"#aeb0b2"
 });
 
 function applyGameMapStyle(map) {
@@ -77,15 +77,16 @@ function applyGameMapStyle(map) {
         paint["background-pattern"] !== undefined || /hatch|pattern/.test(name)) {
       hide(id); modified++; continue;
     }
-    if (/building|housenumber|poi|aeroway|airport|mountain_peak|transit_stop/.test(category)) {
+    if (/boundary|protected|national_park|nature_reserve|landcover|wood|forest|grass|cemetery|mountain_peak|housenumber|poi|aeroway|airport|transit_stop/.test(category)) {
       hide(id); modified++; continue;
     }
     if (layer.type==="background") {
       set(id,"background-color",MAP_COLORS.background);modified++;
     } else if (layer.type==="fill") {
       if (/water/.test(category)) set(id,"fill-color",MAP_COLORS.water);
-      else if (/park|landcover|landuse|wood|grass|forest|cemetery/.test(category)) set(id,"fill-color",MAP_COLORS.park);
-      else set(id,"fill-color",MAP_COLORS.background);
+      else if (/residential|industrial|commercial|retail|building/.test(name)) set(id,"fill-color","#24272a");
+      else if (/park|landuse/.test(category)) {hide(id);modified++;continue;}
+      else {hide(id);modified++;continue;}
       modified++;
     } else if (layer.type==="line") {
       // Tunely jsou jen slabou orientační stopou. Metro ponecháváme čitelnější.
@@ -102,6 +103,7 @@ function applyGameMapStyle(map) {
         set(id,"line-opacity",transit ? .45 : rail ? .13 : .09);
         modified++; continue;
       }
+      if (!/road|street|motorway|trunk|primary|secondary|tertiary|highway|path|foot|cycle|pedestrian|service|rail|tram|subway|transit|water|bridge|transportation/.test(category)) {hide(id);modified++;continue;}
       const c=/tram/.test(name)?MAP_COLORS.tram
         :/rail|subway|transit/.test(name)?MAP_COLORS.railway
         :/water/.test(category)?MAP_COLORS.water
@@ -110,7 +112,7 @@ function applyGameMapStyle(map) {
         :MAP_COLORS.street;
       set(id,"line-color",c);
       // Koleje zachovat čitelné, silnice a cesty posunout do pozadí.
-      set(id,"line-opacity", /tram/.test(name) ? .95 : /rail|subway|transit/.test(name) ? .88 : /path|foot|cycle|pedestrian|service/.test(name) ? .5 : .72);
+      set(id,"line-opacity", /tram/.test(name) ? .95 : /rail|subway|transit/.test(name) ? 1 : /path|foot|cycle|pedestrian|service/.test(name) ? .5 : .58);
       modified++;
     } else if (layer.type==="symbol") {
       if (/place|city|town|suburb|neighbourhood|street|road|transportation_name/.test(category)
