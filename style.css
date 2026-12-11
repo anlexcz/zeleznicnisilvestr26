@@ -16,3 +16,5 @@ header{display:flex;align-items:center;justify-content:space-between;padding:10p
 
 /* v13: optical correction for PID RegioFox */
 .railimage img[src="847-pid2-b.png"],.level0 .railimage img[src="847-pid2-b.png"]{height:32px}
+
+.railimage img[src="844-a (2).png"],.level0 .railimage img[src="844-a (2).png"]{height:38px}
