@@ -63,3 +63,10 @@ header .brand{font-size:34px}header .build{font-size:10px}header>.muted{font-siz
 
 /* v1.3 map interaction */
 .maplibregl-marker.pubpin{z-index:30!important}.maplibregl-marker.stationpin{z-index:20!important}.stationpin{width:21px;height:21px;position:absolute}.stationpin:after{content:'';position:absolute;inset:-9px;border-radius:50%}.mapsheet{will-change:height,transform}.mapsheet:not(.expanded) .railhead{min-height:64px}.mapsheet:not(.expanded) .stationcard{padding:14px 16px 18px}.mapsheet:not(.expanded) .walkcard summary{padding:14px}.mapsheet:not(.expanded) .railcard{padding-bottom:8px}#sheethandle{height:28px;min-height:28px}#sheetbody{height:calc(100% - 28px)}
+
+/* Shared walking card accent and expansion */
+.walkcard{--accent:#808080}
+.walkcard .linebadge{background:#808080;color:#fff;border-color:#808080}
+.walkcard summary:after,.walkcard[open] summary:after{content:none}
+.walkcard .stationpair:before{border-left-color:#808080;background:none}
+.walkcard .stationpair>div:before{border-color:#808080}
