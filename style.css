@@ -70,3 +70,12 @@ header .brand{font-size:34px}header .build{font-size:10px}header>.muted{font-siz
 .walkcard summary:after,.walkcard[open] summary:after{content:none}
 .walkcard .stationpair:before{border-left-color:#808080;background:none}
 .walkcard .stationpair>div:before{border-color:#808080}
+
+/* December 30 vehicle proportions */
+.railimage img[src="841-duk.webp"],.level0 .railimage img[src="841-duk.webp"]{height:35px}
+.railimage img[src="arriva_845.webp"],.level0 .railimage img[src="arriva_845.webp"]{height:37px}
+.railimage img[src="comfortjet.webp"],.level0 .railimage img[src="comfortjet.webp"]{height:39px}
+.railimage img[src="motorak_moldava.png"],.level0 .railimage img[src="motorak_moldava.png"]{height:32px}
+.railimage img[src="r920.webp"],.level0 .railimage img[src="r920.webp"]{height:46px}
+.railimage img[src="rj_duk_panter.webp"],.level0 .railimage img[src="rj_duk_panter.webp"]{height:44px}
+.railimage img[src="trilex_desiro.webp"],.level0 .railimage img[src="trilex_desiro.webp"]{height:35px}
