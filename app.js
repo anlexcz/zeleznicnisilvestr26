@@ -49,7 +49,86 @@ function selectMap(i){const e=plan()[i],dur=duration(stamp(e[1])-stamp(e[0]));sh
 sheetbody.addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.target.closest('summary,.railhead')){e.preventDefault();sheet.classList.toggle('expanded');if(!sheet.classList.contains('expanded'))sheetbody.scrollTop=0}});
 $('sheetclose').onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-function initMap(){if(!window.L)return;if(!map){map=L.map('map',{zoomControl:false}).setView([49.85,13.65],8);L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);const markers=[];plan().forEach((e,i)=>{const p=pubs[e[4]];if(!p)return;const u=new URL(p.map),ll=[Number(u.searchParams.get('y')),Number(u.searchParams.get('x'))];const marker=L.marker(ll,{icon:L.divIcon({className:'pubpin',html:beerIcon,iconSize:[34,34],iconAnchor:[17,17]}),title:e[4],bubblingMouseEvents:false}).addTo(map);marker.on('click',()=>selectMap(i));markers.push(marker)});map.on('click',closeSheet);if(markers.length)map.fitBounds(L.featureGroup(markers).getBounds(),{padding:[35,35],maxZoom:12});fetch('map-routes.json').then(r=>r.ok?r.json():[]).then(routes=>routes.forEach(r=>{const i=plan().findIndex(e=>e[4]===r.name||e[2]===r.name);L.polyline(r.points,{color:r.kind==='rail'?'#ff3636':'#28c7c7',weight:4,dashArray:r.kind==='rail'?null:'6 5',bubblingMouseEvents:false}).addTo(map).on('click',()=>{if(i>=0)selectMap(i)})})).catch(()=>{})}requestAnimationFrame(()=>map.invalidateSize())}
+"use strict";
+
+// Zastávkobraní: jen úprava vrstev oficiálního stylu Liberty.
+// Zdroj vektorových dat, fonty a ostatní technické parametry ponechává OpenFreeMap.
+const MAP_COLORS = Object.freeze({
+  background:"#181a1c",water:"#303a3e",park:"#252c29",
+  street:"#41464b",mainRoad:"#51565a",path:"#303539",
+  railway:"#85898d",tram:"#969a9c",text:"#aeb0b2"
+});
+
+function applyGameMapStyle(map) {
+  const layers = map.getStyle()?.layers || [];
+  if (!layers.length) throw new Error("OpenFreeMap neobsahuje vrstvy.");
+  let modified = 0;
+  const set = (id, key, value) => map.setPaintProperty(id,key,value);
+  const hide = id => map.setLayoutProperty(id,"visibility","none");
+  for (const layer of layers) {
+    const id=layer.id;
+    const name=id.toLowerCase();
+    const source=(layer["source-layer"] || "").toLowerCase();
+    const category=name+" "+source;
+    const paint=layer.paint || {};
+    // Šrafování ve stylu Liberty bývá fill-pattern / line-pattern.
+    // Původní plochy schováme, ať nezakrývají vlastní herní mapu.
+    if (paint["fill-pattern"] !== undefined || paint["line-pattern"] !== undefined ||
+        paint["background-pattern"] !== undefined || /hatch|pattern/.test(name)) {
+      hide(id); modified++; continue;
+    }
+    if (/building|housenumber|poi|aeroway|airport|mountain_peak|transit_stop/.test(category)) {
+      hide(id); modified++; continue;
+    }
+    if (layer.type==="background") {
+      set(id,"background-color",MAP_COLORS.background);modified++;
+    } else if (layer.type==="fill") {
+      if (/water/.test(category)) set(id,"fill-color",MAP_COLORS.water);
+      else if (/park|landcover|landuse|wood|grass|forest|cemetery/.test(category)) set(id,"fill-color",MAP_COLORS.park);
+      else set(id,"fill-color",MAP_COLORS.background);
+      modified++;
+    } else if (layer.type==="line") {
+      // Tunely jsou jen slabou orientační stopou. Metro ponecháváme čitelnější.
+      // Liberty má vlastní "tunnel_*" vrstvy; neovlivníme povrchové silnice.
+      if (name.startsWith("tunnel_") || name.includes("_tunnel")) {
+        const transit=/transit|subway|metro/.test(name);
+        const rail=/rail/.test(name);
+        // Tunelová obrysová linka jen zbytečně zvětšuje optickou šířku.
+        if (/casing|outline|hatching|dash/.test(name)) {
+          hide(id); modified++; continue;
+        }
+        set(id,"line-color", transit ? MAP_COLORS.railway
+          : rail ? MAP_COLORS.railway : MAP_COLORS.street);
+        set(id,"line-opacity",transit ? .45 : rail ? .13 : .09);
+        modified++; continue;
+      }
+      const c=/tram/.test(name)?MAP_COLORS.tram
+        :/rail|subway|transit/.test(name)?MAP_COLORS.railway
+        :/water/.test(category)?MAP_COLORS.water
+        :/motorway|trunk|primary|secondary|highway/.test(name)?MAP_COLORS.mainRoad
+        :/path|foot|cycle|pedestrian|service/.test(name)?MAP_COLORS.path
+        :MAP_COLORS.street;
+      set(id,"line-color",c);
+      // Koleje zachovat čitelné, silnice a cesty posunout do pozadí.
+      set(id,"line-opacity", /tram/.test(name) ? .95 : /rail|subway|transit/.test(name) ? .88 : /path|foot|cycle|pedestrian|service/.test(name) ? .5 : .72);
+      modified++;
+    } else if (layer.type==="symbol") {
+      if (/place|city|town|suburb|neighbourhood|street|road|transportation_name/.test(category)
+          && !/poi|stop|housenumber/.test(name)) {
+        if(layer.layout?.["icon-image"]) map.setLayoutProperty(id,"icon-image","");
+        if(layer.paint?.["text-color"]!==undefined) set(id,"text-color",MAP_COLORS.text);
+        if(layer.paint?.["text-halo-color"]!==undefined) set(id,"text-halo-color",MAP_COLORS.background);
+      } else hide(id);
+      modified++;
+    } else if(layer.type==="fill-extrusion") {
+      hide(id);modified++;
+    }
+  }
+  if (!modified) throw new Error("Žádná vrstva nebyla upravena.");
+  return {total:layers.length,modified};
+}
+
+function initMap(){if(!window.maplibregl)return;if(!map){map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[13.65,49.85],zoom:8,attributionControl:true});map.on('load',()=>{try{applyGameMapStyle(map)}catch(err){console.warn(err)}const bounds=new maplibregl.LngLatBounds();plan().forEach((e,i)=>{const p=pubs[e[4]];if(!p)return;const u=new URL(p.map),ll=[Number(u.searchParams.get('x')),Number(u.searchParams.get('y'))];const el=document.createElement('button');el.className='pubpin';el.innerHTML=beerIcon;el.title=e[4];el.setAttribute('aria-label',e[4]);el.addEventListener('click',ev=>{ev.stopPropagation();selectMap(i)});new maplibregl.Marker({element:el}).setLngLat(ll).addTo(map);bounds.extend(ll)});if(!bounds.isEmpty())map.fitBounds(bounds,{padding:35,maxZoom:12,duration:0});fetch('map-routes.json').then(r=>r.ok?r.json():[]).then(routes=>routes.forEach((r,j)=>{const id='trip-route-'+j,i=plan().findIndex(e=>e[4]===r.name||e[2]===r.name);map.addSource(id,{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:r.points.map(p=>[p[1],p[0]])}}});map.addLayer({id,type:'line',source:id,paint:{'line-color':r.kind==='rail'?'#ff3636':'#28c7c7','line-width':4,...(r.kind==='rail'?{}:{'line-dasharray':[2,1.5]})}});map.on('click',id,()=>{if(i>=0)selectMap(i)})})).catch(()=>{})});map.on('click',ev=>{if(!map.loaded())return;const layers=map.getStyle().layers.filter(l=>l.id.startsWith('trip-route-')).map(l=>l.id);if(!layers.length||!map.queryRenderedFeatures(ev.point,{layers}).length)closeSheet()})}requestAnimationFrame(()=>map.resize())}
 function show(t){tab=t;save('zs26-tab',t);document.body.classList.toggle('mapmode',t==='route');if(t!=='route')closeSheet();for(const k of ['home','timeline','route'])$(k).hidden=k!==t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===t)));window.scrollTo(0,0);if(t==='route')initMap()}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.dataset.tab||b.dataset.go))show(b.dataset.tab||b.dataset.go)});
