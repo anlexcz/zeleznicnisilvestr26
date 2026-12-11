@@ -26,4 +26,4 @@ function show(t){tab=t;for(const k of ['home','timeline','route'])$(k).hidden=k!
 $('variant').value=variant;$('variant').onchange=e=>{variant=e.target.value;save('zs26-variant',variant);home();timeline();if(map)loadTrack()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.dataset.tab||b.dataset.go))show(b.dataset.tab||b.dataset.go)});
 home();timeline();show('home');setInterval(()=>{if(tab==='home')home();if(tab==='timeline')$('timeline').querySelectorAll('[data-i]').forEach(el=>{el.classList.remove('past','current','future');const st=status(plan()[Number(el.dataset.i)],now());if(st)el.classList.add(st)})},1000);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
