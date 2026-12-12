@@ -1,0 +1,890 @@
+{
+  "date": "2026-12-13",
+  "status": "draft",
+  "source": "Uživatelem dodané screenshoty IDOS a Mapy.com; pěší geometrie ze stávajícího map-routes.json.",
+  "walking": {
+    "from": "Nezabudice",
+    "to": "Křivoklát",
+    "departure": "07:30",
+    "arrival": "09:02",
+    "km": 6.86,
+    "minutes": 92,
+    "points": [
+      [
+        50.01289,
+        13.82124
+      ],
+      [
+        50.01316,
+        13.82231
+      ],
+      [
+        50.01405,
+        13.82399
+      ],
+      [
+        50.01514,
+        13.82654
+      ],
+      [
+        50.01656,
+        13.82902
+      ],
+      [
+        50.01785,
+        13.8304
+      ],
+      [
+        50.01818,
+        13.83117
+      ],
+      [
+        50.01876,
+        13.8312
+      ],
+      [
+        50.02009,
+        13.83191
+      ],
+      [
+        50.02069,
+        13.83235
+      ],
+      [
+        50.02138,
+        13.8332
+      ],
+      [
+        50.02219,
+        13.83538
+      ],
+      [
+        50.02411,
+        13.83601
+      ],
+      [
+        50.02444,
+        13.83649
+      ],
+      [
+        50.0246,
+        13.8372
+      ],
+      [
+        50.02473,
+        13.83876
+      ],
+      [
+        50.02432,
+        13.84082
+      ],
+      [
+        50.02443,
+        13.84202
+      ],
+      [
+        50.02434,
+        13.84301
+      ],
+      [
+        50.0244,
+        13.84324
+      ],
+      [
+        50.02511,
+        13.84333
+      ],
+      [
+        50.02486,
+        13.84537
+      ],
+      [
+        50.02476,
+        13.84744
+      ],
+      [
+        50.02607,
+        13.84742
+      ],
+      [
+        50.02713,
+        13.84663
+      ],
+      [
+        50.0284,
+        13.84634
+      ],
+      [
+        50.02928,
+        13.84587
+      ],
+      [
+        50.02976,
+        13.84543
+      ],
+      [
+        50.0299,
+        13.84545
+      ],
+      [
+        50.0315,
+        13.84791
+      ],
+      [
+        50.03277,
+        13.8496
+      ],
+      [
+        50.03309,
+        13.85084
+      ],
+      [
+        50.03352,
+        13.85126
+      ],
+      [
+        50.03364,
+        13.85157
+      ],
+      [
+        50.03421,
+        13.85087
+      ],
+      [
+        50.0354,
+        13.85082
+      ],
+      [
+        50.03574,
+        13.85068
+      ],
+      [
+        50.03589,
+        13.85099
+      ],
+      [
+        50.03626,
+        13.85411
+      ],
+      [
+        50.03695,
+        13.85736
+      ],
+      [
+        50.03661,
+        13.86029
+      ],
+      [
+        50.03657,
+        13.8616
+      ],
+      [
+        50.0363,
+        13.86337
+      ],
+      [
+        50.03582,
+        13.86544
+      ],
+      [
+        50.03576,
+        13.86627
+      ],
+      [
+        50.03587,
+        13.86783
+      ],
+      [
+        50.03554,
+        13.86984
+      ],
+      [
+        50.03569,
+        13.87074
+      ],
+      [
+        50.03587,
+        13.87106
+      ],
+      [
+        50.03578,
+        13.87233
+      ],
+      [
+        50.03611,
+        13.87173
+      ],
+      [
+        50.03605,
+        13.8726
+      ],
+      [
+        50.0362,
+        13.87223
+      ],
+      [
+        50.03624,
+        13.8724
+      ],
+      [
+        50.03634,
+        13.87216
+      ],
+      [
+        50.03646,
+        13.87216
+      ],
+      [
+        50.03628,
+        13.87325
+      ],
+      [
+        50.03584,
+        13.87377
+      ],
+      [
+        50.03627,
+        13.87417
+      ],
+      [
+        50.0366,
+        13.87375
+      ],
+      [
+        50.03681,
+        13.87374
+      ],
+      [
+        50.03688,
+        13.8735
+      ],
+      [
+        50.0369,
+        13.87372
+      ],
+      [
+        50.03694,
+        13.87352
+      ],
+      [
+        50.037,
+        13.87371
+      ],
+      [
+        50.03704,
+        13.87347
+      ],
+      [
+        50.03707,
+        13.87368
+      ],
+      [
+        50.03713,
+        13.87354
+      ],
+      [
+        50.03725,
+        13.87373
+      ],
+      [
+        50.03701,
+        13.87123
+      ],
+      [
+        50.03709,
+        13.87071
+      ],
+      [
+        50.03729,
+        13.87045
+      ],
+      [
+        50.03702,
+        13.87028
+      ],
+      [
+        50.03693,
+        13.86952
+      ],
+      [
+        50.03808,
+        13.86911
+      ],
+      [
+        50.0382,
+        13.86886
+      ]
+    ],
+    "source": "map-routes.json / Nezabudice, obráceno 76 bodů"
+  },
+  "trains": [
+    {
+      "number": "Os 7736",
+      "line": "S75",
+      "carrier": "České dráhy",
+      "from": "Křivoklát",
+      "to": "Beroun",
+      "departure": "09:13",
+      "arrival": "09:54",
+      "km": null,
+      "stops": [
+        {
+          "station": "Křivoklát",
+          "arrival": null,
+          "departure": "09:13",
+          "pid": "6",
+          "idpk": null
+        },
+        {
+          "station": "Roztoky u Křivoklátu",
+          "arrival": "09:16",
+          "departure": "09:17",
+          "pid": "6",
+          "idpk": null
+        },
+        {
+          "station": "Újezd nad Zbečnem",
+          "arrival": null,
+          "departure": "09:23",
+          "pid": "5",
+          "idpk": null
+        },
+        {
+          "station": "Zbečno",
+          "arrival": "09:27",
+          "departure": "09:28",
+          "pid": "5",
+          "idpk": null
+        },
+        {
+          "station": "Račice nad Berounkou",
+          "arrival": null,
+          "departure": "09:31",
+          "pid": "5",
+          "idpk": null
+        },
+        {
+          "station": "Žloukovice",
+          "arrival": null,
+          "departure": "09:34",
+          "pid": "4",
+          "idpk": null
+        },
+        {
+          "station": "Nižbor",
+          "arrival": "09:38",
+          "departure": "09:41",
+          "pid": "4",
+          "idpk": null
+        },
+        {
+          "station": "Hýskov",
+          "arrival": "09:45",
+          "departure": "09:46",
+          "pid": "4",
+          "idpk": null
+        },
+        {
+          "station": "Beroun-Závodí",
+          "arrival": "09:50",
+          "departure": "09:51",
+          "pid": "4",
+          "idpk": null
+        },
+        {
+          "station": "Beroun",
+          "arrival": "09:54",
+          "departure": null,
+          "pid": "4",
+          "idpk": null
+        }
+      ],
+      "note": "28 km platí pro úsek Roztoky–Beroun, nikoliv celý plánovaný úsek."
+    },
+    {
+      "number": "Os 7810",
+      "line": "S70/P2",
+      "carrier": "České dráhy",
+      "from": "Beroun",
+      "to": "Plzeň hl. n.",
+      "departure": "10:14",
+      "arrival": "11:18",
+      "km": 64,
+      "stops": [
+        {
+          "station": "Beroun",
+          "arrival": null,
+          "departure": "10:14",
+          "pid": "4",
+          "idpk": null
+        },
+        {
+          "station": "Králův Dvůr",
+          "arrival": null,
+          "departure": "10:17",
+          "pid": "4",
+          "idpk": null
+        },
+        {
+          "station": "Králův Dvůr-Popovice",
+          "arrival": null,
+          "departure": "10:19",
+          "pid": "4",
+          "idpk": null
+        },
+        {
+          "station": "Zdice",
+          "arrival": "10:23",
+          "departure": "10:24",
+          "pid": "5",
+          "idpk": null
+        },
+        {
+          "station": "Stašov",
+          "arrival": null,
+          "departure": "10:27",
+          "pid": "5",
+          "idpk": null
+        },
+        {
+          "station": "Praskolesy",
+          "arrival": null,
+          "departure": "10:30",
+          "pid": "6",
+          "idpk": null
+        },
+        {
+          "station": "Hořovice",
+          "arrival": "10:33",
+          "departure": "10:36",
+          "pid": "6",
+          "idpk": "035"
+        },
+        {
+          "station": "Cerhovice",
+          "arrival": null,
+          "departure": "10:40",
+          "pid": "7",
+          "idpk": "035,048"
+        },
+        {
+          "station": "Kařez",
+          "arrival": null,
+          "departure": "10:45",
+          "pid": "7",
+          "idpk": "048"
+        },
+        {
+          "station": "Kařízek",
+          "arrival": null,
+          "departure": "10:48",
+          "pid": "8",
+          "idpk": "044,048"
+        },
+        {
+          "station": "Mýto",
+          "arrival": null,
+          "departure": "10:51",
+          "pid": "8",
+          "idpk": "044"
+        },
+        {
+          "station": "Holoubkov",
+          "arrival": null,
+          "departure": "10:54",
+          "pid": "8",
+          "idpk": "044"
+        },
+        {
+          "station": "Svojkovice",
+          "arrival": null,
+          "departure": "10:57",
+          "pid": "9",
+          "idpk": "042,044"
+        },
+        {
+          "station": "Rokycany",
+          "arrival": "11:02",
+          "departure": "11:03",
+          "pid": "9",
+          "idpk": "042"
+        },
+        {
+          "station": "Klabava",
+          "arrival": null,
+          "departure": "11:06",
+          "pid": null,
+          "idpk": "042"
+        },
+        {
+          "station": "Ejpovice",
+          "arrival": "11:08",
+          "departure": "11:09",
+          "pid": null,
+          "idpk": "041,042"
+        },
+        {
+          "station": "Plzeň-Doubravka",
+          "arrival": null,
+          "departure": "11:14",
+          "pid": null,
+          "idpk": "001,041,042"
+        },
+        {
+          "station": "Plzeň hl. n.",
+          "arrival": "11:18",
+          "departure": null,
+          "pid": null,
+          "idpk": "001"
+        }
+      ]
+    },
+    {
+      "number": "Os 7434",
+      "line": "P3",
+      "carrier": "ARRIVA vlaky",
+      "from": "Plzeň hl. n.",
+      "to": "Nýřany",
+      "departure": "11:20",
+      "arrival": "11:36",
+      "km": null,
+      "stops": [
+        {
+          "station": "Plzeň hl. n.",
+          "arrival": null,
+          "departure": "11:20",
+          "pid": null,
+          "idpk": "001"
+        },
+        {
+          "station": "Plzeň-Jižní Předměstí",
+          "arrival": null,
+          "departure": "11:22",
+          "pid": null,
+          "idpk": "001"
+        },
+        {
+          "station": "Plzeň-Skvrňany",
+          "arrival": "11:24",
+          "departure": "11:25",
+          "pid": null,
+          "idpk": "001,101"
+        },
+        {
+          "station": "Vejprnice",
+          "arrival": "11:29",
+          "departure": "11:30",
+          "pid": null,
+          "idpk": "101"
+        },
+        {
+          "station": "Tlučná",
+          "arrival": null,
+          "departure": "11:33",
+          "pid": null,
+          "idpk": "101"
+        },
+        {
+          "station": "Nýřany",
+          "arrival": "11:36",
+          "departure": "11:38",
+          "pid": null,
+          "idpk": "101"
+        }
+      ]
+    },
+    {
+      "number": "Os 7435",
+      "line": "P3",
+      "carrier": "ARRIVA vlaky",
+      "from": "Nýřany",
+      "to": "Plzeň hl. n.",
+      "departure": "12:22",
+      "arrival": "12:39",
+      "km": null,
+      "stops": [
+        {
+          "station": "Nýřany",
+          "arrival": "12:20",
+          "departure": "12:22",
+          "pid": null,
+          "idpk": "101"
+        },
+        {
+          "station": "Tlučná",
+          "arrival": "12:24",
+          "departure": "12:25",
+          "pid": null,
+          "idpk": "101"
+        },
+        {
+          "station": "Vejprnice",
+          "arrival": "12:28",
+          "departure": "12:29",
+          "pid": null,
+          "idpk": "101"
+        },
+        {
+          "station": "Plzeň-Skvrňany",
+          "arrival": "12:33",
+          "departure": "12:34",
+          "pid": null,
+          "idpk": "001,101"
+        },
+        {
+          "station": "Plzeň-Jižní Předměstí",
+          "arrival": null,
+          "departure": "12:36",
+          "pid": null,
+          "idpk": "001"
+        },
+        {
+          "station": "Plzeň hl. n.",
+          "arrival": "12:39",
+          "departure": null,
+          "pid": null,
+          "idpk": "001"
+        }
+      ]
+    },
+    {
+      "number": "EC 355",
+      "line": "Ex36",
+      "name": "Bavorský Express",
+      "carrier": "Leo Express Bohemia",
+      "from": "Plzeň hl. n.",
+      "to": "Praha hl. n.",
+      "departure": "13:00",
+      "arrival": "14:21",
+      "km": 107,
+      "stops": [
+        {
+          "station": "Plzeň hl. n.",
+          "arrival": "12:48",
+          "departure": "13:00",
+          "pid": null,
+          "idpk": "001"
+        },
+        {
+          "station": "Praha hl. n.",
+          "arrival": "14:21",
+          "departure": "14:31",
+          "pid": null,
+          "idpk": null
+        }
+      ]
+    },
+    {
+      "number": "R 1439",
+      "line": "R9",
+      "name": "RegioJet",
+      "carrier": "RegioJet",
+      "from": "Praha hl. n.",
+      "to": "Světlá nad Sázavou",
+      "departure": "15:02",
+      "arrival": "16:43",
+      "km": 120,
+      "stops": [
+        {
+          "station": "Praha hl. n.",
+          "arrival": "14:52",
+          "departure": "15:02",
+          "pid": "P",
+          "idpk": null
+        },
+        {
+          "station": "Praha-Libeň",
+          "arrival": "15:08",
+          "departure": "15:10",
+          "pid": "0",
+          "idpk": null
+        },
+        {
+          "station": "Kolín",
+          "arrival": "15:42",
+          "departure": "15:45",
+          "pid": "6",
+          "idpk": null
+        },
+        {
+          "station": "Kutná Hora hl. n.",
+          "arrival": "15:55",
+          "departure": "15:57",
+          "pid": "7",
+          "idpk": null
+        },
+        {
+          "station": "Čáslav",
+          "arrival": "16:06",
+          "departure": "16:10",
+          "pid": "8",
+          "idpk": null
+        },
+        {
+          "station": "Golčův Jeníkov město",
+          "arrival": "16:20",
+          "departure": "16:21",
+          "pid": "9",
+          "idpk": null
+        },
+        {
+          "station": "Světlá nad Sázavou",
+          "arrival": "16:43",
+          "departure": "16:45",
+          "pid": "12",
+          "idpk": null
+        }
+      ]
+    },
+    {
+      "number": "R 1428",
+      "line": "R9",
+      "name": "RegioJet",
+      "carrier": "RegioJet",
+      "from": "Světlá nad Sázavou",
+      "to": "Praha hl. n.",
+      "departure": "17:16",
+      "arrival": "18:56",
+      "km": 120,
+      "stops": [
+        {
+          "station": "Světlá nad Sázavou",
+          "arrival": "17:14",
+          "departure": "17:16",
+          "pid": "12",
+          "idpk": null
+        },
+        {
+          "station": "Golčův Jeníkov město",
+          "arrival": "17:38",
+          "departure": "17:39",
+          "pid": "9",
+          "idpk": null
+        },
+        {
+          "station": "Čáslav",
+          "arrival": "17:49",
+          "departure": "17:55",
+          "pid": "8",
+          "idpk": null
+        },
+        {
+          "station": "Kutná Hora hl. n.",
+          "arrival": "18:03",
+          "departure": "18:05",
+          "pid": "7",
+          "idpk": null
+        },
+        {
+          "station": "Kolín",
+          "arrival": "18:16",
+          "departure": "18:18",
+          "pid": "6",
+          "idpk": null
+        },
+        {
+          "station": "Praha-Libeň",
+          "arrival": null,
+          "departure": "18:49",
+          "pid": "0",
+          "idpk": null
+        },
+        {
+          "station": "Praha hl. n.",
+          "arrival": "18:56",
+          "departure": "19:00",
+          "pid": "P",
+          "idpk": null
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "station": "Křivoklát",
+      "minutes": 11
+    },
+    {
+      "station": "Beroun",
+      "minutes": 20
+    },
+    {
+      "station": "Plzeň hl. n.",
+      "minutes": 2,
+      "risk": "high",
+      "guaranteed": null
+    },
+    {
+      "station": "Nýřany",
+      "minutes": 46,
+      "pub": "nyrany"
+    },
+    {
+      "station": "Plzeň hl. n.",
+      "minutes": 21
+    },
+    {
+      "station": "Praha hl. n.",
+      "minutes": 41
+    },
+    {
+      "station": "Světlá nad Sázavou",
+      "minutes": 33,
+      "pub": "svetla"
+    }
+  ],
+  "pubs": [
+    {
+      "id": "nyrany",
+      "name": "Restaurace Na Náměstí",
+      "address": "Masarykovo náměstí 382, Nýřany",
+      "coordinates": [
+        49.7131344,
+        13.2082325
+      ],
+      "sunday": "11:00–18:00",
+      "hoursSource": "Screenshot Mapy.com, platnost do 18.12.",
+      "phone": "+420608577521",
+      "beer": null,
+      "beerStatus": "neověřeno",
+      "cardPayment": null,
+      "walkMinutes": null,
+      "walkPoints": null,
+      "sourceUrl": "https://www.firmy.cz/detail/13108647-restaurace-na-namesti-nyrany.html"
+    },
+    {
+      "id": "svetla",
+      "name": "Bistro Mustang",
+      "address": "Nádražní 991, Světlá nad Sázavou",
+      "coordinates": [
+        49.6703567,
+        15.4165971
+      ],
+      "sunday": "10:00–18:00",
+      "hoursSource": "Screenshot Mapy.com",
+      "phone": "+420739504856",
+      "beer": [
+        "Ostravar Mustang 11° (historická recenze)"
+      ],
+      "beerStatus": "aktuální nabídka nepotvrzena",
+      "cardPayment": null,
+      "walkMinutes": null,
+      "walkPoints": null
+    }
+  ],
+  "stats": {
+    "totalMinutes": 686,
+    "railMinutes": 380,
+    "walkingMinutes": 92,
+    "otherMinutes": 214,
+    "trainCount": 7,
+    "carrierCount": 4
+  },
+  "pending": [
+    "Ověřit nástupiště a negarantovaný přestup 2 minuty.",
+    "Ověřit pěší trasu k oběma podnikům; router nedostupný.",
+    "Doplnit aktuální piva a ceny, platby kartou.",
+    "Doplnit přesné km tří úseků, tarifní výpočet a geometrii vlakových tras.",
+    "Časy pěšího startu jsou plánované, nikoli pevně dané."
+  ]
+}
