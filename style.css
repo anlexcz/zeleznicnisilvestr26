@@ -80,3 +80,6 @@ header .brand{font-size:34px}header .build{font-size:10px}header>.muted{font-siz
 .railimage img[src="rj_duk_panter.webp"],.level0 .railimage img[src="rj_duk_panter.webp"]{height:44px}
 .railimage img[src="trilex_desiro.webp"],.level0 .railimage img[src="trilex_desiro.webp"]{height:35px}
 .railmetrics.railfacts{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 16px;font-size:14px}.railfactsleft,.railfactsright{display:flex;flex-direction:column;gap:4px}.railfactsleft{flex-shrink:0}.railfactsleft span{display:flex;align-items:center;gap:7px}.railfactsleft svg{color:var(--muted);flex-shrink:0}.railfactsright{text-align:right;min-width:0}.railfactsright b{font-weight:600;overflow-wrap:anywhere}.railfactsright small{font-size:12px;color:var(--muted);font-weight:400}.railimage img[src="setra_s418le.webp"]{height:34px}
+
+/* Compact single-line service facts */
+.railmetrics.railfacts{flex-wrap:wrap;gap:6px 12px}.railfactsleft,.railfactsright{flex-direction:row;align-items:center;gap:8px}.railfactsright{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.railfactsright small::before{content:'·';margin-right:8px}.railfactsright b{font-size:13px}.railfactsleft span{white-space:nowrap}.railfactsright small{font-size:13px}
