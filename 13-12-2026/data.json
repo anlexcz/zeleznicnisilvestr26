@@ -399,7 +399,10 @@
           "idpk": null
         }
       ],
-      "note": "28 km platí pro úsek Roztoky–Beroun, nikoliv celý plánovaný úsek."
+      "note": "28 km platí pro úsek Roztoky–Beroun, nikoliv celý plánovaný úsek.",
+      "tariffs": [
+        "PID"
+      ]
     },
     {
       "number": "Os 7810",
@@ -537,6 +540,10 @@
           "pid": null,
           "idpk": "001"
         }
+      ],
+      "tariffs": [
+        "PID Beroun–Rokycany",
+        "IDPK Hořovice–Plzeň"
       ]
     },
     {
@@ -591,6 +598,9 @@
           "pid": null,
           "idpk": "101"
         }
+      ],
+      "tariffs": [
+        "IDPK"
       ]
     },
     {
@@ -645,6 +655,9 @@
           "pid": null,
           "idpk": "001"
         }
+      ],
+      "tariffs": [
+        "IDPK"
       ]
     },
     {
@@ -672,6 +685,9 @@
           "pid": null,
           "idpk": null
         }
+      ],
+      "tariffs": [
+        "IDPK pouze v úseku Furth im Wald–Plzeň hl. n.; plánovaný úsek do Prahy nikoliv"
       ]
     },
     {
@@ -690,50 +706,61 @@
           "arrival": "14:52",
           "departure": "15:02",
           "pid": "P",
-          "idpk": null
+          "idpk": null,
+          "vdv": null
         },
         {
           "station": "Praha-Libeň",
           "arrival": "15:08",
           "departure": "15:10",
           "pid": "0",
-          "idpk": null
+          "idpk": null,
+          "vdv": null
         },
         {
           "station": "Kolín",
           "arrival": "15:42",
           "departure": "15:45",
           "pid": "6",
-          "idpk": null
+          "idpk": null,
+          "vdv": "749"
         },
         {
           "station": "Kutná Hora hl. n.",
           "arrival": "15:55",
           "departure": "15:57",
           "pid": "7",
-          "idpk": null
+          "idpk": null,
+          "vdv": null
         },
         {
           "station": "Čáslav",
           "arrival": "16:06",
           "departure": "16:10",
           "pid": "8",
-          "idpk": null
+          "idpk": null,
+          "vdv": "880"
         },
         {
           "station": "Golčův Jeníkov město",
           "arrival": "16:20",
           "departure": "16:21",
           "pid": "9",
-          "idpk": null
+          "idpk": null,
+          "vdv": "550"
         },
         {
           "station": "Světlá nad Sázavou",
           "arrival": "16:43",
           "departure": "16:45",
           "pid": "12",
-          "idpk": null
+          "idpk": null,
+          "vdv": "580"
         }
+      ],
+      "tariffs": [
+        "PID",
+        "VDV (v příslušném úseku)"
       ]
     },
     {
@@ -752,50 +779,61 @@
           "arrival": "17:14",
           "departure": "17:16",
           "pid": "12",
-          "idpk": null
+          "idpk": null,
+          "vdv": "580"
         },
         {
           "station": "Golčův Jeníkov město",
           "arrival": "17:38",
           "departure": "17:39",
           "pid": "9",
-          "idpk": null
+          "idpk": null,
+          "vdv": "550"
         },
         {
           "station": "Čáslav",
           "arrival": "17:49",
           "departure": "17:55",
           "pid": "8",
-          "idpk": null
+          "idpk": null,
+          "vdv": "880"
         },
         {
           "station": "Kutná Hora hl. n.",
           "arrival": "18:03",
           "departure": "18:05",
           "pid": "7",
-          "idpk": null
+          "idpk": null,
+          "vdv": null
         },
         {
           "station": "Kolín",
           "arrival": "18:16",
           "departure": "18:18",
           "pid": "6",
-          "idpk": null
+          "idpk": null,
+          "vdv": "749"
         },
         {
           "station": "Praha-Libeň",
           "arrival": null,
           "departure": "18:49",
           "pid": "0",
-          "idpk": null
+          "idpk": null,
+          "vdv": null
         },
         {
           "station": "Praha hl. n.",
           "arrival": "18:56",
           "departure": "19:00",
           "pid": "P",
-          "idpk": null
+          "idpk": null,
+          "vdv": null
         }
+      ],
+      "tariffs": [
+        "PID",
+        "VDV (v příslušném úseku)"
       ]
     }
   ],
@@ -850,7 +888,8 @@
       "cardPayment": null,
       "walkMinutes": null,
       "walkPoints": null,
-      "sourceUrl": "https://www.firmy.cz/detail/13108647-restaurace-na-namesti-nyrany.html"
+      "sourceUrl": "https://www.firmy.cz/detail/13108647-restaurace-na-namesti-nyrany.html",
+      "note": "Na stejné adrese je v dalším katalogu veden Tygr Asia Bistro; aktuální název a čepované pivo ověřit."
     },
     {
       "id": "svetla",
@@ -874,11 +913,17 @@
   ],
   "stats": {
     "totalMinutes": 686,
-    "railMinutes": 380,
+    "railMinutes": 420,
     "walkingMinutes": 92,
-    "otherMinutes": 214,
+    "otherMinutes": 174,
     "trainCount": 7,
-    "carrierCount": 4
+    "carrierCount": 4,
+    "verifiedRailKm": 411,
+    "missingRailKmSegments": [
+      "Os 7736",
+      "Os 7434",
+      "Os 7435"
+    ]
   },
   "pending": [
     "Ověřit nástupiště a negarantovaný přestup 2 minuty.",
