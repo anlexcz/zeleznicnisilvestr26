@@ -884,12 +884,26 @@
       "hoursSource": "Screenshot Mapy.com, platnost do 18.12.",
       "phone": "+420608577521",
       "beer": null,
-      "beerStatus": "neověřeno",
+      "beerStatus": "značka ani cena nenalezena",
       "cardPayment": null,
-      "walkMinutes": null,
+      "walkMinutes": 8,
       "walkPoints": null,
       "sourceUrl": "https://www.firmy.cz/detail/13108647-restaurace-na-namesti-nyrany.html",
-      "note": "Na stejné adrese je v dalším katalogu veden Tygr Asia Bistro; aktuální název a čepované pivo ověřit."
+      "note": "V katalozích také Asia Bistro Tygr; nabídka piva nedohledána.",
+      "walkKm": 0.73,
+      "beerPrice": null,
+      "beerSources": [
+        "https://www.firmy.cz/detail/13108647-restaurace-na-namesti-nyrany.html",
+        "https://www.ziveobce.cz/asia-bistro-tygr_f1901991?loc=30539783&tab=p"
+      ],
+      "timing": {
+        "arrival": "11:36",
+        "departure": "12:22",
+        "reserveMinutes": 5,
+        "walkToMinutes": 8,
+        "pubMinutes": 25,
+        "walkBackMinutes": 8
+      }
     },
     {
       "id": "svetla",
@@ -903,12 +917,25 @@
       "hoursSource": "Screenshot Mapy.com",
       "phone": "+420739504856",
       "beer": [
-        "Ostravar Mustang 11° (historická recenze)"
+        "Rebel 11°"
       ],
-      "beerStatus": "aktuální nabídka nepotvrzena",
+      "beerStatus": "Historický záznam na stejné adrese; cena starší než 3 roky, aktuální nabídka nepotvrzena.",
       "cardPayment": null,
-      "walkMinutes": null,
-      "walkPoints": null
+      "walkMinutes": 2,
+      "walkPoints": null,
+      "walkKm": 0.18,
+      "beerPrice": 35,
+      "beerSources": [
+        "https://www.pivnidenicek.cz/restaurace-a-hospody/ceska-republika/vysocina/havlickuv-brod/svetla-nad-sazavou/48374-stanek-na-nadrazi"
+      ],
+      "timing": {
+        "arrival": "16:43",
+        "departure": "17:16",
+        "reserveMinutes": 5,
+        "walkToMinutes": 2,
+        "pubMinutes": 24,
+        "walkBackMinutes": 2
+      }
     }
   ],
   "stats": {
@@ -927,9 +954,15 @@
   },
   "pending": [
     "Ověřit nástupiště a negarantovaný přestup 2 minuty.",
-    "Ověřit pěší trasu k oběma podnikům; router nedostupný.",
-    "Doplnit aktuální piva a ceny, platby kartou.",
-    "Doplnit přesné km tří úseků, tarifní výpočet a geometrii vlakových tras.",
+    "Aktuální piva a ceny u obou podniků a platby kartou nepotvrzeny; internetový průzkum proveden.",
+    "Doplnit přesné km tří železničních úseků a tarifní výpočet.",
+    "Nové GPX a železniční geometrie odloženy na později.",
     "Časy pěšího startu jsou plánované, nikoli pevně dané."
-  ]
+  ],
+  "preparation": {
+    "walkingMethod": "Pracovní odhad, 5,5 km/h, na webu bez zvláštního označení.",
+    "vehicleTypes": "out_of_scope",
+    "newGpx": "deferred",
+    "deployment": "not_authorized"
+  }
 }
